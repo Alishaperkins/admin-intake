@@ -1,0 +1,607 @@
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  #ap-admin-root {
+    --navy: #1B2B4B;
+    --navy-dark: #111d33;
+    --navy-card: #1a2a44;
+    --navy-input: #152238;
+    --navy-hover: #1e3050;
+    --navy-checked: #223355;
+    --gold: #C9A84C;
+    --gold-light: #dfc06e;
+    --white: #ffffff;
+    --grey: #6B6B6B;
+    --border: #2e3f5c;
+    --lgrey: #E2E0DA;
+    --muted: rgba(255,255,255,0.6);
+    --text: rgba(255,255,255,0.85);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy-dark);
+    color: var(--white);
+    display: block;
+  }
+
+  #ap-admin-root *, #ap-admin-root *::before, #ap-admin-root *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  /* ── HERO ── */
+  #ap-admin-root .hero {
+    background: var(--navy);
+    position: relative;
+    padding: 52px 24px 44px;
+    text-align: left;
+    overflow: hidden;
+  }
+  #ap-admin-root .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 28px,
+      rgba(201,168,76,0.04) 28px, rgba(201,168,76,0.04) 29px
+    );
+    pointer-events: none;
+  }
+  #ap-admin-root .hero-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+  #ap-admin-root .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  #ap-admin-root .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 8vw, 60px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  #ap-admin-root .hero h1 span { color: var(--gold); display: block; }
+  #ap-admin-root .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 480px;
+    margin-bottom: 20px;
+  }
+  #ap-admin-root .hero-sub strong { color: var(--white); font-weight: 600; }
+  #ap-admin-root .hero-byline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+  #ap-admin-root .gold-bar {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    width: 100%;
+  }
+
+  /* ── TRUST BAR ── */
+  #ap-admin-root .trust-bar {
+    background: var(--gold);
+    padding: 10px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  #ap-admin-root .trust-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #ap-admin-root .trust-item::before { content: '◼'; font-size: 8px; }
+
+  /* ── FORM WRAPPER ── */
+  #ap-admin-root .form-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── SECTION CARD ── */
+  #ap-admin-root .section-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  #ap-admin-root .section-card.visible { opacity: 1; transform: translateY(0); }
+  #ap-admin-root .card-header {
+    background: var(--navy);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  #ap-admin-root .card-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 28px;
+  }
+  #ap-admin-root .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  #ap-admin-root .card-body { padding: 22px 22px 18px; }
+
+  /* ── FIELDS ── */
+  #ap-admin-root .field-row { display: grid; gap: 14px; margin-bottom: 16px; }
+  #ap-admin-root .field-row.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 520px) { #ap-admin-root .field-row.two { grid-template-columns: 1fr; } }
+  #ap-admin-root .field { display: flex; flex-direction: column; gap: 5px; }
+  #ap-admin-root .field label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  #ap-admin-root .field label .req { color: rgba(255,255,255,0.3); margin-left: 2px; }
+
+  #ap-admin-root input[type=text],
+  #ap-admin-root input[type=email],
+  #ap-admin-root input[type=tel],
+  #ap-admin-root select,
+  #ap-admin-root textarea {
+    background: var(--navy-input);
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 13px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  #ap-admin-root input::placeholder,
+  #ap-admin-root textarea::placeholder { color: rgba(255,255,255,0.28); }
+  #ap-admin-root input:focus,
+  #ap-admin-root select:focus,
+  #ap-admin-root textarea:focus {
+    border-color: var(--gold);
+    background: #1a2e4a;
+  }
+  #ap-admin-root select option { background: var(--navy); color: var(--white); }
+  #ap-admin-root textarea { resize: vertical; min-height: 80px; }
+
+  /* ── CHECKBOXES ── */
+  #ap-admin-root .check-group {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px;
+  }
+  @media (max-width: 480px) { #ap-admin-root .check-group { grid-template-columns: 1fr; } }
+  #ap-admin-root .check-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--navy-input);
+    border: 1px solid var(--border);
+    border-radius: 1px; padding: 9px 12px;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s; user-select: none;
+  }
+  #ap-admin-root .check-item:hover { border-color: rgba(201,168,76,0.4); background: var(--navy-hover); }
+  #ap-admin-root .check-item input[type=checkbox] { display: none; }
+  #ap-admin-root .check-item.checked { border-color: var(--gold); background: var(--navy-checked); }
+  #ap-admin-root .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 1px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  #ap-admin-root .check-item.checked .check-box { background: var(--gold); border-color: var(--gold); }
+  #ap-admin-root .check-item.checked .check-box::after {
+    content: '✓'; font-size: 10px; color: var(--navy); font-weight: 700;
+  }
+  #ap-admin-root .check-label { font-size: 13px; color: var(--text); line-height: 1.3; }
+
+  /* ── RADIOS ── */
+  #ap-admin-root .radio-group { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+  #ap-admin-root .radio-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    background: var(--navy-input);
+    border: 1px solid var(--border);
+    border-radius: 1px; cursor: pointer; transition: all 0.15s; user-select: none;
+  }
+  #ap-admin-root .radio-item:hover { border-color: rgba(201,168,76,0.4); }
+  #ap-admin-root .radio-item input { display: none; }
+  #ap-admin-root .radio-item.selected { border-color: var(--gold); background: var(--navy-checked); }
+  #ap-admin-root .radio-dot {
+    width: 16px; height: 16px;
+    border: 1.5px solid rgba(255,255,255,0.25); border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  #ap-admin-root .radio-item.selected .radio-dot { border-color: var(--gold); }
+  #ap-admin-root .radio-item.selected .radio-dot::after {
+    content: ''; width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+  }
+  #ap-admin-root .radio-label { font-size: 13px; color: var(--text); }
+
+  /* ── MISC ── */
+  #ap-admin-root .field-group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block;
+  }
+  #ap-admin-root .divider {
+    border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 18px 0;
+  }
+  #ap-admin-root .helper {
+    font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 6px; line-height: 1.5;
+  }
+
+  /* ── SUBMIT ── */
+  #ap-admin-root .submit-wrap { text-align: center; padding-top: 10px; }
+  #ap-admin-root .submit-btn {
+    display: inline-block; background: var(--gold); color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 16px 48px; border: none; border-radius: 1px;
+    cursor: pointer; transition: background 0.2s, transform 0.15s; width: 100%; max-width: 400px;
+  }
+  #ap-admin-root .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  #ap-admin-root .submit-note {
+    font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 10px; letter-spacing: 0.04em;
+  }
+
+  /* ── SUCCESS ── */
+  #ap-admin-root .success-screen { display: none; text-align: center; padding: 60px 24px; }
+  #ap-admin-root .success-screen.show { display: block; }
+  #ap-admin-root .success-icon { font-size: 44px; margin-bottom: 20px; }
+  #ap-admin-root .success-screen h2 {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 800;
+    text-transform: uppercase; color: var(--white); margin-bottom: 12px;
+  }
+  #ap-admin-root .success-screen h2 span { color: var(--gold); }
+  #ap-admin-root .success-screen p {
+    color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.7;
+    max-width: 400px; margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  #ap-admin-root footer {
+    border-top: 1px solid rgba(255,255,255,0.07); padding: 24px; text-align: center;
+  }
+  #ap-admin-root footer p { font-size: 11px; color: rgba(255,255,255,0.3); line-height: 1.8; }
+  #ap-admin-root footer a { color: var(--gold); text-decoration: none; }
+</style>
+
+<div id="ap-admin-root">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-label">Virtual Admin · Alisha Perkins Business Solutions</p>
+      <h1>YOUR INBOX<br>SHOULDN'T BE<br><span>RUNNING YOU.</span></h1>
+      <p class="hero-sub">Let us handle the admin so you can focus on the work that <strong>actually moves the needle.</strong> Tell us what's piling up and we'll take it off your plate.</p>
+      <p class="hero-byline">Alisha Perkins · Operations & Compliance Specialist</p>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <span class="trust-item">Email Management</span>
+    <span class="trust-item">Calendar & Scheduling</span>
+    <span class="trust-item">Document Management</span>
+    <span class="trust-item">Customer Follow-Ups</span>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrapper">
+    <form id="apAdminForm" action="https://formspree.io/f/xvzwwyvy" method="POST">
+
+      <!-- 01 ABOUT YOU -->
+      <div class="section-card" data-delay="0">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <span class="card-title">About You</span>
+        </div>
+        <div class="card-body">
+          <div class="field-row two">
+            <div class="field">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" name="full_name" placeholder="Jane Smith" required>
+            </div>
+            <div class="field">
+              <label>Business Name <span class="req">*</span></label>
+              <input type="text" name="business_name" placeholder="Smith Consulting" required>
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" name="email" placeholder="jane@smithconsulting.com.au" required>
+            </div>
+            <div class="field">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" name="phone" placeholder="0400 000 000" required>
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label>Industry / Type of Business</label>
+              <select name="industry">
+                <option value="" disabled selected>Select your industry</option>
+                <option>Trades & Construction</option>
+                <option>Cleaning Services</option>
+                <option>Consulting / Professional Services</option>
+                <option>Health & Allied Health</option>
+                <option>Real Estate / Property</option>
+                <option>Tourism & Hospitality</option>
+                <option>Retail / E-commerce</option>
+                <option>NDIS / Care Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Team Size</label>
+              <select name="team_size">
+                <option value="" disabled selected>Select</option>
+                <option>Just me — solo operator</option>
+                <option>2–5 people</option>
+                <option>6–15 people</option>
+                <option>15+</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Preferred Contact Method</label>
+              <div class="radio-group" id="contact_pref">
+                <label class="radio-item"><input type="radio" name="contact_pref" value="Email"><span class="radio-dot"></span><span class="radio-label">Email</span></label>
+                <label class="radio-item"><input type="radio" name="contact_pref" value="Phone call"><span class="radio-dot"></span><span class="radio-label">Phone call</span></label>
+                <label class="radio-item"><input type="radio" name="contact_pref" value="SMS"><span class="radio-dot"></span><span class="radio-label">SMS</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 WHAT'S PILING UP -->
+      <div class="section-card" data-delay="100">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <span class="card-title">What's Piling Up?</span>
+        </div>
+        <div class="card-body">
+          <span class="field-group-label">What admin tasks do you need taken off your plate? <span class="req">*</span></span>
+          <div class="check-group" id="tasks">
+            <label class="check-item"><input type="checkbox" name="tasks" value="Email Management"><span class="check-box"></span><span class="check-label">Email Management</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Calendar & Scheduling"><span class="check-box"></span><span class="check-label">Calendar & Scheduling</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Customer Follow-Ups"><span class="check-box"></span><span class="check-label">Customer Follow-Ups</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Document Management"><span class="check-box"></span><span class="check-label">Document Management</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Admin & Data Entry"><span class="check-box"></span><span class="check-label">Admin & Data Entry</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Invoicing & Reconciliation"><span class="check-box"></span><span class="check-label">Invoicing & Reconciliation</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Client Communications"><span class="check-box"></span><span class="check-label">Client Communications</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Social Media Posting"><span class="check-box"></span><span class="check-label">Social Media Posting</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Research & Reports"><span class="check-box"></span><span class="check-label">Research & Reports</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="SOP / Policy Documentation"><span class="check-box"></span><span class="check-label">SOP / Policy Documentation</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="General VA Tasks"><span class="check-box"></span><span class="check-label">General VA Tasks</span></label>
+            <label class="check-item"><input type="checkbox" name="tasks" value="Not sure yet"><span class="check-box"></span><span class="check-label">Not sure — help me figure it out</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 YOUR SITUATION -->
+      <div class="section-card" data-delay="200">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <span class="card-title">Your Situation</span>
+        </div>
+        <div class="card-body">
+          <span class="field-group-label">What best describes where you're at right now? <span class="req">*</span></span>
+          <div class="check-group" id="situation">
+            <label class="check-item"><input type="checkbox" name="situation" value="Drowning in admin"><span class="check-box"></span><span class="check-label">Drowning in admin — I need help now</span></label>
+            <label class="check-item"><input type="checkbox" name="situation" value="Inbox out of control"><span class="check-box"></span><span class="check-label">My inbox is completely out of control</span></label>
+            <label class="check-item"><input type="checkbox" name="situation" value="Missing follow-ups"><span class="check-box"></span><span class="check-label">Missing follow-ups and dropping the ball</span></label>
+            <label class="check-item"><input type="checkbox" name="situation" value="No time for real work"><span class="check-box"></span><span class="check-label">Spending too much time on admin, not enough on growth</span></label>
+            <label class="check-item"><input type="checkbox" name="situation" value="Growing and need support"><span class="check-box"></span><span class="check-label">Business is growing and I can't keep up</span></label>
+            <label class="check-item"><input type="checkbox" name="situation" value="Want to get organised"><span class="check-box"></span><span class="check-label">Want to get properly organised before things get worse</span></label>
+          </div>
+          <hr class="divider">
+          <div class="field">
+            <label>Tell us more about what's going on</label>
+            <textarea name="context" placeholder="The messier the better — we've seen it all and we won't judge. What's driving you crazy right now?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 TOOLS YOU USE -->
+      <div class="section-card" data-delay="300">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <span class="card-title">Tools & Systems</span>
+        </div>
+        <div class="card-body">
+          <span class="field-group-label">What tools do you currently use?</span>
+          <div class="check-group" id="tools">
+            <label class="check-item"><input type="checkbox" name="tools" value="Google Workspace"><span class="check-box"></span><span class="check-label">Google Workspace (Gmail, Drive, Docs)</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Microsoft 365"><span class="check-box"></span><span class="check-label">Microsoft 365 (Outlook, Teams)</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Xero"><span class="check-box"></span><span class="check-label">Xero</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="MYOB"><span class="check-box"></span><span class="check-label">MYOB</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Canva"><span class="check-box"></span><span class="check-label">Canva</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="CRM (HubSpot, Salesforce etc)"><span class="check-box"></span><span class="check-label">CRM (HubSpot, Salesforce etc.)</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Project management tool"><span class="check-box"></span><span class="check-label">Project management (Asana, Monday etc.)</span></label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Nothing formal"><span class="check-box"></span><span class="check-label">Nothing formal — it's all a bit ad hoc</span></label>
+          </div>
+          <hr class="divider">
+          <div class="field">
+            <label>Any other tools or logins we'd need to know about?</label>
+            <input type="text" name="other_tools" placeholder="e.g. Shopify, specific booking software...">
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 SUPPORT STRUCTURE -->
+      <div class="section-card" data-delay="400">
+        <div class="card-header">
+          <span class="card-num">05</span>
+          <span class="card-title">How You'd Like to Work</span>
+        </div>
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field">
+              <label>How often do you need support? <span class="req">*</span></label>
+              <div class="radio-group" id="frequency">
+                <label class="radio-item"><input type="radio" name="frequency" value="Daily"><span class="radio-dot"></span><span class="radio-label">Daily — I need someone in the inbox every day</span></label>
+                <label class="radio-item"><input type="radio" name="frequency" value="Weekly"><span class="radio-dot"></span><span class="radio-label">Weekly — a few hours each week</span></label>
+                <label class="radio-item"><input type="radio" name="frequency" value="Fortnightly"><span class="radio-dot"></span><span class="radio-label">Fortnightly — light ongoing support</span></label>
+                <label class="radio-item"><input type="radio" name="frequency" value="One-off"><span class="radio-dot"></span><span class="radio-label">One-off — I just need to catch up</span></label>
+                <label class="radio-item"><input type="radio" name="frequency" value="Not sure"><span class="radio-dot"></span><span class="radio-label">Not sure — help me figure out what I need</span></label>
+              </div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="field-row">
+            <div class="field">
+              <label>How quickly do you expect replies from us?</label>
+              <div class="radio-group" id="response_time">
+                <label class="radio-item"><input type="radio" name="response_time" value="Same hour"><span class="radio-dot"></span><span class="radio-label">Within the hour</span></label>
+                <label class="radio-item"><input type="radio" name="response_time" value="Few hours"><span class="radio-dot"></span><span class="radio-label">Within a few hours</span></label>
+                <label class="radio-item"><input type="radio" name="response_time" value="Same day"><span class="radio-dot"></span><span class="radio-label">Same day is fine</span></label>
+                <label class="radio-item"><input type="radio" name="response_time" value="Flexible"><span class="radio-dot"></span><span class="radio-label">Flexible — no strict turnaround needed</span></label>
+              </div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="field-row two">
+            <div class="field">
+              <label>Budget in mind?</label>
+              <select name="budget">
+                <option value="" disabled selected>Select</option>
+                <option>Under $200/month</option>
+                <option>$200–$500/month</option>
+                <option>$500–$1,000/month</option>
+                <option>Open / flexible</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Preferred billing</label>
+              <select name="billing">
+                <option value="" disabled selected>Select</option>
+                <option>Hourly</option>
+                <option>Monthly retainer</option>
+                <option>Package</option>
+                <option>Not sure — please recommend</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">Let's Take It Off Your List →</button>
+        <p class="submit-note">No lock-in. No drama. We'll be in touch within 24 hours.</p>
+      </div>
+
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="apAdminSuccess">
+      <div class="success-icon">◼</div>
+      <h2>Done — <span>inbox incoming.</span></h2>
+      <p>We've got your details and will be in touch within 24 hours to talk through how we can take the admin off your plate.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      <strong style="color:rgba(255,255,255,0.5)">Alisha Perkins Business Solutions</strong><br>
+      ABN 96 479 101 233 &nbsp;·&nbsp; <a href="mailto:info@alishaperkins.com.au">info@alishaperkins.com.au</a> &nbsp;·&nbsp; 0421 203 908 &nbsp;·&nbsp; <a href="https://alishaperkins.com.au">alishaperkins.com.au</a>
+    </p>
+  </footer>
+
+</div><!-- /#ap-admin-root -->
+
+<script>
+  (function() {
+    // Animate cards on scroll
+    const cards = document.querySelectorAll('#ap-admin-root .section-card');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.delay || 0));
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    cards.forEach(c => obs.observe(c));
+
+    // Checkboxes
+    document.querySelectorAll('#ap-admin-root .check-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const cb = item.querySelector('input[type=checkbox]');
+        cb.checked = !cb.checked;
+        item.classList.toggle('checked', cb.checked);
+      });
+    });
+
+    // Radios
+    document.querySelectorAll('#ap-admin-root .radio-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const radio = item.querySelector('input[type=radio]');
+        document.querySelectorAll(`#ap-admin-root input[name="${radio.name}"]`).forEach(r => {
+          r.closest('.radio-item').classList.remove('selected');
+        });
+        radio.checked = true;
+        item.classList.add('selected');
+      });
+    });
+
+    // Submit
+    document.getElementById('apAdminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('apAdminSuccess').classList.add('show');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          btn.textContent = 'Something went wrong — please try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Something went wrong — please try again';
+        btn.disabled = false;
+      }
+    });
+  })();
+</script>
